@@ -32,9 +32,9 @@ $GLOBALS['TL_DCA']['tl_oneup_form_submission'] = [
             'panelLayout' => 'filter;sort,search,limit',
         ],
         'label' => [
-            'fields' => ['tstamp', 'title'],
+            'fields' => ['title'],
             'showColumns' => false,
-            'format' => '<small style="color:#aaa;">[%s]</small> %s',
+            'format' => '%s',
         ],
         'global_operations' => [
             'all',

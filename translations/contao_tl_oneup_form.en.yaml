@@ -19,7 +19,7 @@ tl_oneup_form:
         - 'Please choose if you want to store the data of all form submissions.'
     submissionTitle:
         - 'Submission label'
-        - 'Shown next to the date in the list of submissions. Use the field aliases with <code>data</code>, e.g. <code>data.firstname ~ " " ~ data.lastname ~ " · " ~ data["e-mail"]</code>. Write aliases with a hyphen in brackets. Fields a submission does not contain are empty. Changes only apply to new submissions.'
+        - 'Shown next to the date in the list of submissions. Use the field aliases with <code>data</code>, e.g. <code>data.firstname ~ " " ~ data.lastname ~ " · " ~ data["e-mail"]</code>. Write aliases with a hyphen in brackets. Fields a submission does not contain are empty. Changes apply to all submissions, including existing ones.'
     isMultistep:
         - 'Multistep Form'
         - 'Choose if this form is a multistep.'
