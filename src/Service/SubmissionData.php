@@ -6,9 +6,7 @@ namespace Oneup\ContaoFormBundle\Service;
 
 class SubmissionData
 {
-    // Turns the JSON tree stored in tl_oneup_form_submission.data into a flat
-    // alias => text map, e.g. ['lastname' => 'Muster', 'e-mail' => 'max@example.com']
-    public function flat(array $row): array
+    public function tree(array $row): array
     {
         try {
             $values = json_decode((string) ($row['data'] ?? ''), true, 512, \JSON_THROW_ON_ERROR);
@@ -16,7 +14,14 @@ class SubmissionData
             return [];
         }
 
-        return \is_array($values) ? $this->flatten($values) : [];
+        return \is_array($values) ? $values : [];
+    }
+
+    // Turns the stored tree into a flat alias => text map, e.g.
+    // ['lastname' => 'Muster', 'e-mail' => 'max@example.com']
+    public function flat(array $row): array
+    {
+        return $this->flatten($this->tree($row));
     }
 
     private function flatten(array $values): array

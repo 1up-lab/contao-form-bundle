@@ -24,6 +24,14 @@ class SubmissionDataTest extends TestCase
         yield 'scalar' => [['data' => '"text"']];
     }
 
+    public function testDecodesTheTree(): void
+    {
+        $values = [['name' => 'lastname', 'label' => 'Nachname', 'text' => 'Muster', 'links' => []]];
+
+        self::assertSame($values, (new SubmissionData())->tree(['data' => json_encode($values)]));
+        self::assertSame([], (new SubmissionData())->tree(['data' => '{']));
+    }
+
     public function testFlattensStepsAndGroups(): void
     {
         $values = [

@@ -34,7 +34,7 @@ class SubmissionTitle
 
         return StringUtil::specialchars(trim($this->valueFormatter->format($title, $storedFiles)));
     }
-    
+
     public function fromSubmission(string $expression, array $row): string
     {
         return $this->generate($expression, $this->submissionData->flat($row), new StoredFiles());
