@@ -13,6 +13,7 @@ $GLOBALS['BE_MOD']['content']['oneup_form'] = [
         'tl_oneup_form_field',
         'tl_oneup_form_constraint',
         'tl_oneup_form_submission',
+        'tl_oneup_form_submission_value',
     ],
 ];
 

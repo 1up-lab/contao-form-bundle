@@ -15,6 +15,7 @@ $GLOBALS['TL_DCA']['tl_oneup_form_submission'] = [
         'notDeletable' => false,
         'notCopyable' => true,
         'ptable' => 'tl_oneup_form',
+        'ctable' => ['tl_oneup_form_submission_value'],
         'sql' => [
             'keys' => [
                 'id' => 'primary',
@@ -32,16 +33,16 @@ $GLOBALS['TL_DCA']['tl_oneup_form_submission'] = [
             'panelLayout' => 'filter;sort,search,limit',
         ],
         'label' => [
-            'fields' => ['tstamp', 'title'],
+            'fields' => ['title'],
             'showColumns' => false,
-            'format' => '<small style="color:#aaa;">[%s]</small> %s',
+            'format' => '%s',
         ],
         'global_operations' => [
             'all',
         ],
         'operations' => [
+            'children',
             'delete',
-            'show',
         ],
     ],
 
@@ -54,7 +55,7 @@ $GLOBALS['TL_DCA']['tl_oneup_form_submission'] = [
             ],
         ],
         'pid' => [
-            'foreignKey' => 'tl_oneup_form.id',
+            'foreignKey' => 'tl_oneup_form.name',
             'sql' => [
                 'type' => Types::INTEGER,
                 'unsigned' => true,
